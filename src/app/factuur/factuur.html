@@ -1,0 +1,147 @@
+<div class="container">
+  <div [style.display]="hide ? 'none' : null">
+    <input
+      #prijsInput
+      type="number"
+      placeholder="Prijs"
+      [value]="prijs"
+      (input)="setPrijs($any($event.target).value)"
+      name="Prijs"
+      required
+    /><br />
+    <button type="submit" (click)="addRow(prijsInput)">Voeg toe</button><br />
+    <input
+      type="text"
+      placeholder="Factuurnummer"
+      [value]="factuurnummer"
+      (input)="factuurnummer = $any($event.target).value"
+      name="Factuurnummer"
+      required
+    /><br />
+    <input
+      type="text"
+      placeholder="Naam klant"
+      [value]="naam"
+      (input)="naam = $any($event.target).value"
+      name="naam"
+      required
+    /><br />
+    <input
+      type="text"
+      placeholder="Adres klant"
+      [value]="adres"
+      (input)="adres = $any($event.target).value"
+      name="Adres"
+      required
+    /><br />
+    <input
+      type="text"
+      placeholder="Postcode + Stad klant"
+      [value]="stad"
+      (input)="stad = $any($event.target).value"
+      name="Stad"
+      required
+    /><br />
+    <input
+      type="text"
+      placeholder="BTWNR"
+      [value]="btwnr"
+      (input)="btwnr = $any($event.target).value"
+      name="btwnr"
+      required
+    /><br />
+    <input type="date" placeholder="Datum" (change)="setDatum($event)" name="Datum" required /><br />
+    <button type="submit" [class]="btwToggle ? 'red' : 'green'" (click)="btwToggle = !btwToggle">
+      BTW verlegd {{ btwToggle ? 'uitzetten' : 'aanzetten' }}
+    </button>
+    <button type="submit" [class]="bankToggle ? 'red' : 'green'" (click)="bankToggle = !bankToggle">
+      {{ bankToggle ? 'Bank' : 'Contant' }}
+    </button>
+    <button type="submit" (click)="hidePrijs()">Hide</button>
+  </div>
+
+  <h2 class="w3-text-theme">
+    <i class="fa fa-recycle"></i> Katalysator Recycling Twente <i class="fa fa-recycle"></i>
+  </h2>
+
+  <div style="width: 100% !important; margin-bottom: 5px !important">
+    <table style="width: 100% !important; border-radius: 25px">
+      <tr class="w3-theme-l4">
+        <td class="info">Revoort:</td>
+        <td class="space"></td>
+        <td class="space"></td>
+      </tr>
+      <tr class="w3-theme-l4">
+        <td class="info">Katalysator recycling Twente</td>
+        <td class="space"></td>
+        <td class="info">Gegevens Klant</td>
+      </tr>
+      <tr class="w3-theme-l4">
+        <td class="info">Ganzevoet 13</td>
+        <td class="space"></td>
+        <td class="info">{{ naam }}</td>
+      </tr>
+      <tr class="w3-theme-l4">
+        <td class="info">7609ZM Almelo</td>
+        <td class="space"></td>
+        <td class="info">{{ adres }}</td>
+      </tr>
+      <tr class="w3-theme-l4">
+        <td class="info">BTW nr. NL003451274B44</td>
+        <td class="space"></td>
+        <td class="info">{{ stad }}</td>
+      </tr>
+      <tr class="w3-theme-l4">
+        <td class="info">KVK nr. 80519628</td>
+        <td class="space"></td>
+        <td class="info">BTW Nr. {{ btwnr }}</td>
+      </tr>
+      <tr class="w3-theme-l4">
+        <td class="info">IBAN: NL10 INGB 0007 9796 42</td>
+      </tr>
+      <tr class="w3-theme-l4">
+        <td class="info">Tel +31(0)641079463</td>
+      </tr>
+    </table>
+  </div>
+
+  <table class="w3-table w3-striped w3-bordered">
+    <tr>
+      <th>Factuurnummer</th>
+      <th>Factuurdatum</th>
+    </tr>
+    <tr>
+      <td>{{ factuurnummer }}</td>
+      <td>{{ datum }}</td>
+    </tr>
+  </table>
+  <br />
+
+  <table class="w3-table w3-striped w3-bordered">
+    <tr>
+      @for (col of cols; track col) {
+        <th>{{ col }}</th>
+      }
+    </tr>
+    @for (row of rows; track $index) {
+      <tr>
+        @for (cell of row; track $index) {
+          <td>{{ cell }}</td>
+        }
+      </tr>
+    }
+  </table>
+  <br />
+
+  <h4 class="w3-text-theme" style="text-align: right">{{ totaalText() }}</h4>
+  <br />
+
+  <button [style.display]="printClicked ? 'none' : null" (click)="print()">Print</button>
+
+  @if (btwToggle) {
+    <div class="footer" [style.display]="printClicked ? null : 'none'">
+      BTW verlegd <br />
+      Betaling per: {{ bankToggle ? 'Contant' : 'bank Overschrift' }}
+    </div>
+  }
+</div>

@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "factuur",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["ng", "serve", "--port", "4321"],
+      "port": 4321
+    },
+    {
+      "name": "factuur-attach",
+      "url": "http://localhost:4321",
+      "port": 4321
+    }
+  ]
+}

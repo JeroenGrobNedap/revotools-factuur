@@ -1,0 +1,110 @@
+:host {
+  display: block;
+}
+
+.right {
+  float: right;
+}
+
+form {
+  border: 3px solid #f1f1f1;
+}
+
+input[type='date'],
+input[type='number'],
+input[type='password'],
+input[type='text'] {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+button {
+  background-color: #ff5722;
+  color: #fff;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.info {
+  width: 50% !important;
+}
+
+.space {
+  background-color: #fff !important;
+}
+
+.info {
+  border-radius: 5px !important;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.cancelbtn {
+  width: auto;
+  padding: 10px 18px;
+  background-color: #f44336;
+}
+
+.imgcontainer {
+  text-align: center;
+  margin: 24px 0 12px 0;
+}
+
+img.avatar {
+  width: 40%;
+  border-radius: 50%;
+}
+
+.container {
+  padding-left: 100px;
+  padding-right: 100px;
+}
+
+span.psw {
+  float: right;
+  padding-top: 16px;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  bottom: 30px;
+  width: 100%;
+  color: #000;
+  text-align: center;
+}
+
+.red {
+  background-color: #c61111;
+}
+
+.green {
+  background-color: #2ead2e;
+}
+
+@media screen and (max-width: 800px) {
+  span.psw {
+    display: block;
+    float: none;
+  }
+  .cancelbtn {
+    width: 100%;
+  }
+  button,
+  input {
+    width: 100% !important;
+  }
+  .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}

@@ -1,0 +1,28 @@
+<div>
+  <div class="container">
+    <label for="uname"><b>Username</b></label>
+    <input
+      type="text"
+      placeholder="Enter Username"
+      name="uname"
+      [value]="username"
+      (input)="username = $any($event.target).value"
+      required
+    />
+    <label for="psw"><b>Password</b></label>
+    <input
+      type="password"
+      placeholder="Enter Password"
+      name="psw"
+      [value]="password"
+      (input)="password = $any($event.target).value"
+      required
+    />
+    <button type="submit" (click)="onLogin()">Login</button>
+    <label><input type="checkbox" checked name="remember" /> Remember me </label>
+  </div>
+  <div class="container" style="background-color: #f1f1f1">
+    <button type="button" class="cancelbtn">Cancel</button>
+    <span class="psw">Forgot <a href="#">password?</a></span>
+  </div>
+</div>
